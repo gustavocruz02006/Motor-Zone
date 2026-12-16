@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useStore } from "../../../context/StoreContext";
-import "./CategoryManager.css"; 
+import "./CategoryManager.css";
 
 const CategoryManager = () => {
   const { categories, products, addCategory, updateCategory, removeCategory, moveCategory } =
@@ -9,6 +9,7 @@ const CategoryManager = () => {
   const [nome, setNome] = useState("");
   const [editId, setEditId] = useState(null);
   const [editNome, setEditNome] = useState("");
+  const [editImagem, setEditImagem] = useState("");
   const [feedback, setFeedback] = useState(null); // { type: 'ok' | 'error', text }
 
   const show = (type, text) => {
@@ -29,13 +30,21 @@ const CategoryManager = () => {
   const startEdit = (cat) => {
     setEditId(cat.id);
     setEditNome(cat.nome);
+    setEditImagem(cat.imagem || "");
   };
 
   const saveEdit = (id) => {
-    const r = updateCategory(id, editNome);
+    const r = updateCategory(id, editNome, editImagem);
     if (!r.ok) return show("error", r.error);
     setEditId(null);
     show("ok", "Categoria atualizada.");
+  };
+
+  const handleFile = (file) => {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onloadend = () => setEditImagem(reader.result);
+    reader.readAsDataURL(file);
   };
 
   const handleDelete = (cat) => {
@@ -96,21 +105,44 @@ const CategoryManager = () => {
               </div>
 
               {editId === cat.id ? (
-                <input
-                  className="cats-edit"
-                  value={editNome}
-                  autoFocus
-                  onChange={(e) => setEditNome(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter") saveEdit(cat.id);
-                    if (e.key === "Escape") setEditId(null);
-                  }}
-                />
+                <div className="cats-edit-group">
+                  <input
+                    className="cats-edit"
+                    value={editNome}
+                    autoFocus
+                    placeholder="Nome da categoria"
+                    onChange={(e) => setEditNome(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") saveEdit(cat.id);
+                      if (e.key === "Escape") setEditId(null);
+                    }}
+                  />
+                  <input
+                    className="cats-edit"
+                    value={editImagem.startsWith("data:") ? "" : editImagem}
+                    placeholder={
+                      editImagem.startsWith("data:")
+                        ? "Imagem enviada do computador"
+                        : "URL da capa (opcional)"
+                    }
+                    onChange={(e) => setEditImagem(e.target.value)}
+                  />
+                  <input
+                    className="cats-file"
+                    type="file"
+                    accept="image/*"
+                    onChange={(e) => handleFile(e.target.files?.[0])}
+                  />
+                </div>
               ) : (
                 <div className="cats-info">
                   <strong>{cat.nome}</strong>
                   <small>{countFor(cat)} produto(s)</small>
                 </div>
+              )}
+
+              {editId !== cat.id && cat.imagem && (
+                <img className="cats-thumb" src={cat.imagem} alt="" />
               )}
 
               <div className="cats-actions">
@@ -134,6 +166,6 @@ const CategoryManager = () => {
       )}
     </section>
   );
-}
+};
 
 export default CategoryManager;

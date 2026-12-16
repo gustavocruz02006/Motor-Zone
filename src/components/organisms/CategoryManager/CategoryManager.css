@@ -27,3 +27,7 @@
 .cats-actions button { padding:6px 12px; border-radius:6px; border:1px solid var(--cats-line); background:transparent; color:inherit; cursor:pointer; }
 .cats-actions button.danger { color:#c0392b; border-color:#c0392b; }
 .cats button:focus-visible, .cats input:focus-visible { outline:2px solid var(--cats-accent); outline-offset:2px; }
+.cats-edit-group { flex:1 1 320px; display:flex; flex-wrap:wrap; gap:8px; }
+.cats-edit-group .cats-edit { flex:1 1 180px; }
+.cats-file { flex:1 1 100%; font-size:.8rem; color:inherit; }
+.cats-thumb { width:44px; height:44px; object-fit:contain; background:#f3f3f5; border-radius:6px; padding:2px; }

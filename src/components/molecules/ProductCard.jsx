@@ -1,42 +1,76 @@
+import { useEffect, useState } from "react";
 import { useStore } from "../../context/StoreContext";
 import "./ProductCard.css";
 
-const ProductCard = ({ imagem, nome, descricao, preco, categoria, disponivel }) => {
-  const { storeConfig } = useStore();
+const ProductCard = ({ produto, onOpen }) => {
+  const { storeConfig, addToCart } = useStore();
+  const [erroImagem, setErroImagem] = useState(false);
+  const [adicionado, setAdicionado] = useState(false);
 
-  const handleOrderClick = () => {
-    const phone = storeConfig.whatsapp || "";
-    const text = `${storeConfig.mensagemWhatsapp} ${nome} (R$ ${preco})`;
-    const url = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
-    window.open(url, "_blank", "noopener,noreferrer");
+  const { nome, descricao, preco, categoria, imagem, disponivel } = produto;
+  const tamanhos = produto.tamanhos || [];
+  const temTamanhos = tamanhos.length > 0;
+  const podeComprar = disponivel && storeConfig.lojaAberta;
+
+  useEffect(() => {
+    if (!adicionado) return;
+    const t = setTimeout(() => setAdicionado(false), 1400);
+    return () => clearTimeout(t);
+  }, [adicionado]);
+
+  const handleAdd = () => {
+    // Produto com tamanho precisa de escolha no detalhe antes de ir para a sacola
+    if (temTamanhos) return onOpen();
+    addToCart(produto);
+    setAdicionado(true);
   };
 
-  const canBuy = disponivel && storeConfig.lojaAberta;
+  let label = "Adicionar à sacola";
+  if (!disponivel) label = "Indisponível";
+  else if (!storeConfig.lojaAberta) label = "Loja fechada";
+  else if (temTamanhos) label = "Escolher tamanho";
+  else if (adicionado) label = "Adicionado ✓";
 
   return (
-    <div className="product-card" style={{ opacity: disponivel ? 1 : 0.65 }}>
-      <img src={imagem} alt={nome} className="product-image" />
-      <span className="product-category">{categoria}</span>
-      <h3 className="product-title">{nome}</h3>
-      {descricao && (
-        <p style={{ fontSize: "0.85rem", color: "#aaa", margin: "4px 0 8px" }}>
-          {descricao}
-        </p>
-      )}
-      <p className="product-price">R$ {preco}</p>
+    <article className={`product-card${disponivel ? "" : " is-unavailable"}`}>
       <button
-        className="product-btn"
-        disabled={!canBuy}
-        onClick={handleOrderClick}
-        style={!canBuy ? { opacity: 0.5, cursor: "not-allowed" } : undefined}
+        type="button"
+        className="product-media"
+        onClick={onOpen}
+        aria-label={`Ver detalhes de ${nome}`}
       >
-        {!disponivel
-          ? "Indisponível"
-          : !storeConfig.lojaAberta
-          ? "Loja Fechada"
-          : "Pedir no WhatsApp"}
+        {imagem && !erroImagem ? (
+          <img src={imagem} alt="" loading="lazy" onError={() => setErroImagem(true)} />
+        ) : (
+          <div className="product-media-fallback" aria-hidden="true">
+            {nome.charAt(0).toUpperCase()}
+          </div>
+        )}
+
+        <span className="product-tag">{categoria}</span>
+        {!disponivel && <span className="product-status">Esgotado</span>}
       </button>
-    </div>
+
+      <div className="product-body">
+        <h3 className="product-title">{nome}</h3>
+        {descricao && <p className="product-desc">{descricao}</p>}
+
+        <div className="product-footer">
+          <p className="product-price">
+            <small>R$</small> {preco}
+          </p>
+
+          <button
+            type="button"
+            className={`product-btn${adicionado ? " is-added" : ""}`}
+            disabled={!podeComprar}
+            onClick={handleAdd}
+          >
+            {label}
+          </button>
+        </div>
+      </div>
+    </article>
   );
 };
 

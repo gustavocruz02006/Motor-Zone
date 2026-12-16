@@ -1,0 +1,91 @@
+LISTA DE FOTOS DOS PRODUTOS
+============================================================
+
+Envie as fotos para a pasta:  public/produtos/
+Nome de cada arquivo = código do produto + .jpeg  (ex.: luva01.jpeg)
+
+CAPACETES
+  capacetes01.jpeg   Capacete Big Trail Preto Fosco   (R$ 799,90)
+  capacetes02.jpeg   Capacete Aberto Retrô Azul Marinho   (R$ 429,90)
+  capacetes03.jpeg   Capacete Off-Road Preto Fosco   (R$ 499,90)
+  capacetes04.jpeg   Capacete Articulado Cinza Metálico   (R$ 689,90)
+  capacetes05.jpeg   Capacete Fechado Esportivo Preto   (R$ 549,90)
+
+LUVAS
+  luva01.jpeg   Luva Urbana Ventilada Mesh   (R$ 159,90)
+  luva02.jpeg   Luva Touring Impermeável   (R$ 279,90)
+  luva03.jpeg   Luva Off-Road Leve   (R$ 139,90)
+  luva04.jpeg   Luva Clássica Couro Perfurado   (R$ 249,90)
+  luva05.jpeg   Luva Esportiva Couro Cano Longo   (R$ 389,90)
+
+JAQUETAS
+  jaquetas01.jpeg   Jaqueta Racing Couro Perfurado   (R$ 1.199,90)
+  jaquetas02.jpeg   Jaqueta Urbana Parka Moletom   (R$ 599,90)
+  jaquetas03.jpeg   Jaqueta Mesh Ventilada de Verão   (R$ 529,90)
+  jaquetas04.jpeg   Jaqueta Touring Impermeável   (R$ 849,90)
+  jaquetas05.jpeg   Jaqueta Clássica Couro Legítimo   (R$ 949,90)
+
+ÓCULOS
+  oculos01.jpeg   Óculos Off-Road Verde Militar   (R$ 219,90)
+  oculos02.jpeg   Kit Óculos Esportivo com Lentes Extras   (R$ 169,90)
+  oculos03.jpeg   Óculos Esportivo de Pilotagem Preto   (R$ 119,90)
+  oculos04.jpeg   Óculos Retrô Aviador Couro   (R$ 149,90)
+  oculos05.jpeg   Óculos Motocross Preto Fosco   (R$ 189,90)
+
+CHAVEIROS
+  chaveiros01.jpeg   Chaveiro Executivo Metal Carbono   (R$ 44,90)
+  chaveiros02.jpeg   Chaveiro Moto Esportiva Emborrachado   (R$ 19,90)
+  chaveiros03.jpeg   Chaveiro Miniatura Capacete 3D   (R$ 39,90)
+  chaveiros04.jpeg   Chaveiro Jet Tag Ride or Die   (R$ 24,90)
+  chaveiros05.jpeg   Chaveiro Couro Trançado Preto   (R$ 34,90)
+
+VISEIRAS
+  viseira01.jpeg   Viseira Espelhada Blue Iridium   (R$ 149,90)
+  viseira02.jpeg   Viseira Espelhada Dourada   (R$ 149,90)
+  viseira03.jpeg   Viseira Cristal Original   (R$ 99,90)
+  viseira04.jpeg   Viseira Iridium Camaleão   (R$ 159,90)
+  viseira05.jpeg   Viseira Policarbonato Fumê Pinlock   (R$ 129,90)
+
+BOTAS
+  botas01.jpeg   Bota Custom Couro Preto   (R$ 559,90)
+  botas02.jpeg   Bota Urbana Nobuck Cinza   (R$ 429,90)
+  botas03.jpeg   Bota Adventure Couro Marrom   (R$ 789,90)
+  botas04.jpeg   Bota Racing Preta   (R$ 899,90)
+  botas05.jpeg   Bota Touring Impermeável   (R$ 649,90)
+
+TRAVAS E CADEADOS
+  TravaeCadeados01.jpeg   Cadeado Articulado Cabo de Aço   (R$ 99,90)
+  TravaeCadeados02.jpeg   Corrente Antifurto Elos Grossos   (R$ 189,90)
+  TravaeCadeados03.jpeg   Trava U-Lock Aço Endurecido   (R$ 159,90)
+  TravaeCadeados04.jpeg   Trava de Manete Alumínio Vermelho   (R$ 89,90)
+  TravaeCadeados05.jpeg   Trava de Disco Amarela   (R$ 119,90)
+
+ILUMINAÇÃO
+  iluminacao01.jpeg   Lâmpada LED H4 Alta Potência   (R$ 119,90)
+  iluminacao02.jpeg   Faróis de Milha LED com Grade   (R$ 269,90)
+  iluminacao03.jpeg   Setas Sequenciais LED   (R$ 89,90)
+  iluminacao04.jpeg   Lanterna Traseira LED Esportiva   (R$ 219,90)
+  iluminacao05.jpeg   Farol Full LED Redondo 7 Polegadas   (R$ 349,90)
+
+BAÚS E BAGAGEM
+  BaueBagagem01.jpeg   Bolsa Dry Bag Impermeável   (R$ 279,90)
+  BaueBagagem02.jpeg   Bolsa de Tanque com Alças   (R$ 239,90)
+  BaueBagagem03.jpeg   Alforjes Laterais Impermeáveis   (R$ 459,90)
+  BaueBagagem04.jpeg   Baú Traseiro Rígido Polipropileno   (R$ 289,90)
+  BaueBagagem05.jpeg   Baú Traseiro Top Case Alumínio   (R$ 1.190,00)
+
+CAPAS DE CHUVA
+  CapasdeChuva01.jpeg   Jaqueta Corta-Vento Impermeável   (R$ 149,90)
+  CapasdeChuva02.jpeg   Luvas Impermeáveis Cano Longo   (R$ 139,90)
+  CapasdeChuva03.jpeg   Polainas Impermeáveis   (R$ 79,90)
+  CapasdeChuva04.jpeg   Macacão Impermeável Peça Única   (R$ 229,90)
+  CapasdeChuva05.jpeg   Conjunto Impermeável Jaqueta e Calça   (R$ 189,90)
+
+FERRAMENTAS
+  ferramenta01.jpeg   Extrator e Rebitador de Corrente   (R$ 94,90)
+  ferramenta02.jpeg   Canivete Multiferramenta   (R$ 74,90)
+  ferramenta03.jpeg   Auxiliar de Partida Jump Starter   (R$ 329,90)
+  ferramenta04.jpeg   Mini Compressor de Ar Portátil   (R$ 199,90)
+  ferramenta05.jpeg   Kit Reparo de Pneus sem Câmara   (R$ 129,90)
+
+Total de fotos: 60

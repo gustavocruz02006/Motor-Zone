@@ -1,46 +1,26 @@
-import './Benefits.css'
+import "./Benefits.css";
+
+const beneficios = [
+  { icone: "🚚", titulo: "Frete Grátis", texto: "Confira as regras" },
+  { icone: "📍", titulo: "Nossas Lojas", link: "#sobre", texto: "Encontre a mais próxima" },
+  { icone: "💳", titulo: "Até 10% OFF", texto: "No PIX" },
+  { icone: "💰", titulo: "Até 10X", texto: "Sem juros" },
+];
 
 const Benefits = () => {
-    return (
-        <section className="benefits">
+  return (
+    <section className="benefits">
+      {beneficios.map((b) => (
+        <div className="benefit-item" key={b.titulo}>
+          <span className="benefit-icon">{b.icone}</span>
+          <div>
+            <h3>{b.titulo}</h3>
+            {b.link ? <a href={b.link}>{b.texto}</a> : <p>{b.texto}</p>}
+          </div>
+        </div>
+      ))}
+    </section>
+  );
+};
 
-            <div className="benefit-item">
-                <span className="benefit-icon">🚚</span>
-                <div>
-                    <h3>Frete Grátis</h3>
-                    <p>Confira as regras</p>
-                </div>
-            </div>
-
-            <div className="benefit-item">
-                <span className="benefit-icon">📍</span>
-                <div>
-                    <h3>Nossas Lojas</h3>
-                    <a href=""
-                       rel="noopener noreferrer">
-                        Encontre a mais próxima
-                    </a>
-                </div>
-            </div>
-
-            <div className="benefit-item">
-                <span className="benefit-icon">💳</span>
-                <div>
-                    <h3>Até 10% OFF</h3>
-                    <p>No PIX</p>
-                </div>
-            </div>
-
-            <div className="benefit-item">
-                <span className="benefit-icon">💰</span>
-                <div>
-                    <h3>Até 10X</h3>
-                    <p>Sem juros</p>
-                </div>
-            </div>
-
-        </section>
-    )
-}
-
-export default Benefits
+export default Benefits;

@@ -1,13 +1,22 @@
 import { createContext, useContext, useEffect, useState, useMemo } from "react";
-import defaultLogo from "../assets/logo.png";
-import { defaultCategories, initialProducts } from "../data/products";
+import defaultLogo from "../assets/logo-transparent.png";
+import { categoriasIniciais, produtosIniciais } from "../data/catalog";
 
 
 const StoreContext = createContext(null);
 
-const PRODUCTS_KEY = "motorzone_products_v1";
+const PRODUCTS_KEY = "motorzone_products_v2";
 const CONFIG_KEY = "motorzone_config_v1";
-const CATEGORIES_KEY = "motorzone_categories";
+
+// Catálogo antigo removido do navegador (uma única vez por visita)
+const CHAVES_ANTIGAS = ["motorzone_products_v1", "motorzone_categories", "motorzone_cart_v1"];
+try {
+  CHAVES_ANTIGAS.forEach((chave) => localStorage.removeItem(chave));
+} catch {
+  // armazenamento indisponível: segue sem limpar
+}
+const CART_KEY = "motorzone_cart_v2";
+const CATEGORIES_KEY = "motorzone_categories_v2";
 
 const defaultConfig = {
   nomeEstabelecimento: "Motor Zone",
@@ -23,18 +32,13 @@ const defaultConfig = {
   avisoTopo: "Frete grátis em compras acima de R$ 299,99!",
 };
 
-const buildDefaultCategories = (products) =>
-  [...new Set(products.map((p) => p.categoria).filter(Boolean))].map(
-    (nome, i) => ({ id: `cat_${i + 1}`, nome, ordem: i })
-  );
-
 export function StoreProvider({ children }) {
   const [products, setProducts] = useState(() => {
     try {
       const saved = localStorage.getItem(PRODUCTS_KEY);
-      return saved ? JSON.parse(saved) : initialProducts;
+      return saved ? JSON.parse(saved) : produtosIniciais;
     } catch {
-      return initialProducts;
+      return produtosIniciais;
     }
   });
 
@@ -42,8 +46,10 @@ const [categories, setCategories] = useState(() => {
   try {
     const saved = localStorage.getItem(CATEGORIES_KEY);
     if (saved) return JSON.parse(saved);
-  } catch (e) {}
-  return buildDefaultCategories(products);
+  } catch {
+    // categorias salvas inválidas: usa as padrão
+  }
+  return categoriasIniciais;
 });
 
 useEffect(() => {
@@ -80,13 +86,17 @@ const addCategory = (nome) => {
   return { ok: true };
 };
 
-const updateCategory = (id, nome) => {
+const updateCategory = (id, nome, imagem) => {
   const error = validateName(nome, id);
   if (error) return { ok: false, error };
   const old = categories.find((c) => c.id === id);
   const novo = nome.trim();
   setCategories((prev) =>
-    prev.map((c) => (c.id === id ? { ...c, nome: novo } : c))
+    prev.map((c) =>
+      c.id === id
+        ? { ...c, nome: novo, ...(imagem !== undefined ? { imagem: imagem.trim() } : {}) }
+        : c
+    )
   );
   
   if (old && old.nome !== novo) {
@@ -123,7 +133,10 @@ const moveCategory = (id, direction) => {
   const [storeConfig, setStoreConfig] = useState(() => {
     try {
       const saved = localStorage.getItem(CONFIG_KEY);
-      return saved ? { ...defaultConfig, ...JSON.parse(saved) } : defaultConfig;
+      if (!saved) return defaultConfig;
+      const parsed = { ...defaultConfig, ...JSON.parse(saved) };
+      if (!String(parsed.logo || "").startsWith("data:")) parsed.logo = defaultConfig.logo;
+      return parsed;
     } catch {
       return defaultConfig;
     }
@@ -137,6 +150,60 @@ const moveCategory = (id, direction) => {
     localStorage.setItem(CONFIG_KEY, JSON.stringify(storeConfig));
     document.title = storeConfig.nomeEstabelecimento || "Motor Zone";
   }, [storeConfig]);
+
+  const [cart, setCart] = useState(() => {
+    try {
+      const saved = localStorage.getItem(CART_KEY);
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  useEffect(() => {
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+  }, [cart]);
+
+  const cartCount = cart.reduce((soma, item) => soma + item.qtd, 0);
+
+  const addToCart = (produto, tamanho = null) => {
+    const key = `${produto.id}|${tamanho || ""}`;
+    setCart((prev) => {
+      if (prev.some((item) => item.key === key)) {
+        return prev.map((item) =>
+          item.key === key ? { ...item, qtd: item.qtd + 1 } : item
+        );
+      }
+      return [
+        ...prev,
+        {
+          key,
+          id: produto.id,
+          nome: produto.nome,
+          preco: produto.preco,
+          imagem: produto.imagem,
+          tamanho,
+          qtd: 1,
+        },
+      ];
+    });
+  };
+
+  const changeQty = (key, delta) => {
+    setCart((prev) =>
+      prev.flatMap((item) => {
+        if (item.key !== key) return [item];
+        const qtd = item.qtd + delta;
+        return qtd <= 0 ? [] : [{ ...item, qtd }];
+      })
+    );
+  };
+
+  const removeFromCart = (key) => {
+    setCart((prev) => prev.filter((item) => item.key !== key));
+  };
+
+  const clearCart = () => setCart([]);
 
   const addProduct = (productData) => {
     const newProduct = {
@@ -176,7 +243,6 @@ const moveCategory = (id, direction) => {
     <StoreContext.Provider
       value={{
         products,
-        categories: defaultCategories,
         storeConfig,
         addProduct,
         updateProduct,
@@ -191,6 +257,12 @@ const moveCategory = (id, direction) => {
     updateCategory,
     removeCategory,
     moveCategory,
+        cart,
+        cartCount,
+        addToCart,
+        changeQty,
+        removeFromCart,
+        clearCart,
       }}
     >
       {children}

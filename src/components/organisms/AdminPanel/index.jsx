@@ -10,6 +10,7 @@ const emptyForm = {
   preco: "",
   categoria: "",
   imagem: "",
+  tamanhos: "",
   disponivel: true,
 };
 
@@ -54,6 +55,10 @@ const AdminPanel = ({ onBackToStore }) => {
 
     const payload = {
       ...form,
+      tamanhos: form.tamanhos
+        .split(",")
+        .map((t) => t.trim())
+        .filter(Boolean),
       imagem:
         form.imagem.trim() ||
         "https://via.placeholder.com/300x300?text=Sem+Imagem",
@@ -79,6 +84,7 @@ const AdminPanel = ({ onBackToStore }) => {
       preco: product.preco || "",
       categoria: product.categoria || storeCategories[0]?.nome || "",
       imagem: product.imagem || "",
+      tamanhos: (product.tamanhos || []).join(", "),
       disponivel: product.disponivel ?? true,
     });
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -218,6 +224,16 @@ const AdminPanel = ({ onBackToStore }) => {
                     setForm({ ...form, descricao: e.target.value })
                   }
                   placeholder="Detalhes do produto..."
+                />
+              </label>
+
+              <label>
+                Tamanhos disponíveis
+                <input
+                  type="text"
+                  value={form.tamanhos}
+                  onChange={(e) => setForm({ ...form, tamanhos: e.target.value })}
+                  placeholder="Ex.: P, M, G  ou  56, 58, 60 (deixe vazio se não houver)"
                 />
               </label>
 

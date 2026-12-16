@@ -1,0 +1,141 @@
+
+.account-page {
+  width: 100%;
+  max-width: 900px;
+  min-height: 65vh;
+  margin: 0 auto;
+  padding: 48px 24px;
+  color: var(--text-h);
+}
+
+.account-welcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 36px 20px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+}
+
+.account-avatar {
+  width: 76px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(252, 94, 0, 0.12);
+  color: #fc5e00;
+}
+
+.account-avatar svg {
+  width: 38px;
+  height: 38px;
+}
+
+.account-welcome h1 {
+  margin: 18px 0 8px;
+  font-size: 1.7rem;
+}
+
+.account-welcome p {
+  max-width: 420px;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.account-primary-button {
+  margin-top: 18px;
+  padding: 13px 24px;
+  border: none;
+  border-radius: 10px;
+  background: #fc5e00;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.account-login {
+  margin-top: 24px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.account-login h2,
+.account-options h2 {
+  margin: 0 0 16px;
+}
+
+.account-login label {
+  font-weight: 600;
+}
+
+.account-login input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--bg);
+  color: var(--text-h);
+  font: inherit;
+}
+
+.account-info {
+  color: var(--text);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.account-options {
+  margin-top: 32px;
+}
+
+.account-option {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 4px;
+  border-bottom: 1px solid var(--border);
+}
+
+.account-option-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: rgba(252, 94, 0, 0.12);
+  color: #fc5e00;
+  font-weight: 800;
+}
+
+.account-option h3 {
+  margin: 0 0 5px;
+  font-size: 1rem;
+}
+
+.account-option p {
+  margin: 0;
+  color: var(--text);
+  font-size: 0.88rem;
+}
+
+@media (max-width: 768px) {
+  .account-page {
+    padding: 28px 16px;
+  }
+
+  .account-welcome {
+    padding: 28px 16px;
+  }
+
+  .account-welcome h1 {
+    font-size: 1.4rem;
+  }
+}

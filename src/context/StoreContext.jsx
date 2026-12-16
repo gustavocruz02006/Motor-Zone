@@ -34,13 +34,29 @@ const defaultConfig = {
 
 export function StoreProvider({ children }) {
   const [products, setProducts] = useState(() => {
-    try {
-      const saved = localStorage.getItem(PRODUCTS_KEY);
-      return saved ? JSON.parse(saved) : produtosIniciais;
-    } catch {
-      return produtosIniciais;
+  try {
+    const saved = localStorage.getItem(PRODUCTS_KEY);
+
+    if (saved) {
+      const produtosSalvos = JSON.parse(saved);
+
+      return produtosSalvos.map((produto) => {
+        const produtoOriginal = produtosIniciais.find(
+          (item) => item.codigo === produto.codigo
+        );
+
+        return {
+          ...produto,
+          marca: produto.marca || produtoOriginal?.marca || "",
+        };
+      });
     }
-  });
+
+    return produtosIniciais;
+  } catch {
+    return produtosIniciais;
+  }
+});
 
 const [categories, setCategories] = useState(() => {
   try {

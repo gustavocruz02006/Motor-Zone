@@ -1,5 +1,9 @@
+
 import { useState } from "react";
 import { StoreProvider } from "./context/StoreContext";
+import { Routes, Route } from "react-router-dom";
+
+import MarcaProdutos from "./Pages/MarcaProdutos/MarcaProdutos.jsx";
 import Header from "./components/organisms/Header";
 import Carousel from "./components/organisms/Carousel";
 import Benefits from "./components/organisms/Benefits/index.jsx";
@@ -9,6 +13,8 @@ import Footer from "./components/organisms/Footer/index.jsx";
 import WhatsAppFloat from "./components/organisms/WhatsAppFloat";
 import CartDrawer from "./components/organisms/CartDrawer";
 import AdminPanel from "./components/organisms/AdminPanel/index.jsx";
+import Marcas from "./components/organisms/Marcas.jsx/index.jsx";
+import Account from "./components/organisms/Account";
 import "./App.css";
 
 function AppContent() {
@@ -25,20 +31,43 @@ function AppContent() {
 
       {view === "admin" ? (
         <AdminPanel onBackToStore={() => setView("store")} />
+      ) : view === "account" ? (
+        <Account />
       ) : (
-        <div id="inicio">
-          <Carousel />
-          <Benefits />
-          <CarouselVideos />
-          <ProductList />
-        </div>
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <div id="inicio">
+                <Carousel />
+                <Benefits />
+                <CarouselVideos />
+
+                <section id="marcas">
+                  <Marcas />
+                </section>
+
+                <section id="produtos">
+                  <ProductList />
+                </section>
+              </div>
+            }
+          />
+
+          <Route
+            path="/marcas/:marca"
+            element={<MarcaProdutos />}
+          />
+        </Routes>
       )}
 
-      {cartOpen && <CartDrawer onClose={() => setCartOpen(false)} />}
+      {cartOpen && (
+        <CartDrawer onClose={() => setCartOpen(false)} />
+      )}
 
-      {view !== "admin" && <WhatsAppFloat />}
+      {view === "store" && <WhatsAppFloat />}
 
-      <Footer />
+      {view === "store" && <Footer />}
     </>
   );
 }

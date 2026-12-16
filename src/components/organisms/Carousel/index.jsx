@@ -1,13 +1,14 @@
 import { useEffect, useState } from "react";
 import "./Carousel.css";
 
-import banner1 from "../../../assets/banner1.jpg";
-import banner2 from "../../../assets/banner2.jpg";
+import banner1 from "../../../assets/banner1.jpeg";
+import banner2 from "../../../assets/banner2.jpeg";
 import banner3 from "../../../assets/banner3.png";
 import banner4 from "../../../assets/banner4.png";
 import banner5 from "../../../assets/banner5.png";
+import banner6 from "../../../assets/banner6.jpeg";
 
-const imagens = [banner1, banner2, banner3, banner4, banner5];
+const imagens = [banner1, banner2, banner3, banner4, banner5, banner6];
 const INTERVALO_MS = 6000;
 
 const Carousel = () => {

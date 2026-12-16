@@ -10,6 +10,7 @@ const emptyForm = {
   preco: "",
   categoria: "",
   imagem: "",
+  marca: "",
   tamanhos: "",
   disponivel: true,
 };
@@ -83,6 +84,7 @@ const AdminPanel = ({ onBackToStore }) => {
       descricao: product.descricao || "",
       preco: product.preco || "",
       categoria: product.categoria || storeCategories[0]?.nome || "",
+      marca: product.marca || "",
       imagem: product.imagem || "",
       tamanhos: (product.tamanhos || []).join(", "),
       disponivel: product.disponivel ?? true,
@@ -213,6 +215,20 @@ const AdminPanel = ({ onBackToStore }) => {
                   
                 </select>
                  </label>
+
+              <label>
+                Marca *
+                <input
+                  type="text"
+                  required
+                  value={form.marca}
+                  onChange={(e) =>
+                    setForm({ ...form, marca: e.target.value })
+                  }
+                  placeholder="Ex.: LS2, Norisk, KYT..."
+                />
+              </label>
+
               </div>
 
               <label>

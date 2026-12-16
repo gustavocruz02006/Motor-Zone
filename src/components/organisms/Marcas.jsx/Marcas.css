@@ -1,0 +1,151 @@
+
+.marcas {
+    width: 100%;
+    padding: 45px 0;
+    background: #171717;
+}
+
+.marcas h2 {
+    text-align: center;
+    font-size: 26px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 30px;
+    letter-spacing: 1.5px;
+    position: relative;
+}
+
+.marcas h2::after {
+    content: "";
+    display: block;
+    width: 55px;
+    height: 4px;
+    background: #f58220;
+    border-radius: 5px;
+    margin: 12px auto 0;
+}
+
+.marcas-container {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 0 35px;
+    box-sizing: border-box;
+}
+
+.marcas-lista {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    padding: 10px 0;
+}
+
+.marca-item {
+    flex: 0 0 calc((100% - 72px) / 5);
+    height: 115px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 15px;
+    box-sizing: border-box;
+
+    background: #252525;
+    border: 1px solid #353535;
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.marca-item:hover {
+    background: #303030;
+    border-color: #f58220;
+    transform: translateY(-5px);
+    box-shadow: 0 8px 18px rgba(245, 130, 32, 0.15);
+}
+
+.marca-item img {
+    width: 100%;
+    height: 100%;
+    max-width: 145px;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.marca-item:hover img {
+    transform: scale(1.07);
+}
+
+/* Setas */
+
+.marca-btn {
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #f58220;
+    border-radius: 50%;
+
+    background: #f58220;
+    color: #fff;
+
+    font-size: 23px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow: 0 3px 10px rgba(245, 130, 32, 0.2);
+    transition: all 0.3s ease;
+}
+
+.marca-btn:hover {
+    background: transparent;
+    color: #f58220;
+    transform: scale(1.1);
+}
+
+.marca-btn:active {
+    transform: scale(0.95);
+}
+
+/* Responsividade */
+
+@media (max-width: 768px) {
+    .marcas {
+        padding: 30px 0;
+    }
+
+    .marcas-container {
+        gap: 8px;
+        padding: 0 10px;
+    }
+
+    .marcas-lista {
+        gap: 10px;
+    }
+
+    .marca-item {
+        flex: 0 0 calc((100% - 40px) / 5);
+        height: 85px;
+        padding: 8px;
+    }
+
+    .marca-btn {
+        width: 35px;
+        height: 35px;
+        font-size: 18px;
+    }
+}

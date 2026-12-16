@@ -3,6 +3,8 @@ import { useState } from "react";
 import { StoreProvider } from "./context/StoreContext";
 import { Routes, Route } from "react-router-dom";
 
+import NotFound from "./Pages/NotFound/index.jsx";
+
 import MarcaProdutos from "./Pages/MarcaProdutos/MarcaProdutos.jsx";
 import Header from "./components/organisms/Header";
 import Carousel from "./components/organisms/Carousel";
@@ -55,10 +57,13 @@ function AppContent() {
           />
 
           <Route
-            path="/marcas/:marca"
-            element={<MarcaProdutos />}
-          />
-        </Routes>
+              path="/marcas/:marca"
+              element={<MarcaProdutos />}
+            />
+          
+            <Route path="*" element={<NotFound />} />
+
+          </Routes>
       )}
 
       {cartOpen && (
